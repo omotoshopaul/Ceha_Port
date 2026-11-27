@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto text-[16px]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ceha Port</title>
+    <link rel="icon" type="image/png" href="ceha.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="src/output.css"/>
+    <script>
+      tailwind.config = {
+        darkMode: ['selector', '[data-theme="dark"]'],
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Manrope', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 12px 36px rgba(0, 0, 0, 0.045), 0 2px 8px rgba(0, 0, 0, 0.03)',
+              'card-dark': '0 16px 40px rgba(0, 0, 0, 0.38), 0 2px 10px rgba(0, 0, 0, 0.24)',
+              'card-hover': '0 18px 42px rgba(0, 0, 0, 0.075), 0 4px 12px rgba(0, 0, 0, 0.04)',
+              'card-hover-dark': '0 22px 48px rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.3)',
+              nav: '0 8px 30px rgba(0, 0, 0, 0.06)',
+              'nav-dark': '0 10px 32px rgba(0, 0, 0, 0.45)',
+              pill: '0 4px 14px rgba(0, 0, 0, 0.08)',
+              'pill-dark': '0 6px 18px rgba(0, 0, 0, 0.4)',
+            },
+            transitionTimingFunction: {
+              smooth: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+            keyframes: {
+              drawerFade: {
+                from: { opacity: '0', transform: 'translateY(-8px) scale(0.98)' },
+                to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+            },
+            animation: {
+              drawer: 'drawerFade 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="font-sans bg-[#ececec] dark:bg-[#0f0f11] text-[#141414] dark:text-[#f4f4f5] leading-[1.6] min-h-screen antialiased overflow-x-clip transition-colors duration-300"
+  >
+    <!-- Grain Overlay -->
+    <div
+      class="grain-overlay fixed inset-0 pointer-events-none z-[999] opacity-[0.032] dark:opacity-[0.04]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-[100] pt-3.5 pb-2 px-[clamp(1rem,3vw,2rem)]">
+      <div class="max-w-[1180px] mx-auto relative">
+        <nav
+          aria-label="Primary Navigation"
+          class="flex items-center justify-between gap-6 py-[0.55rem] pr-[0.6rem] pl-[1.15rem] md:py-[0.65rem] md:pr-3 md:pl-[1.35rem] bg-white/[0.78] dark:bg-[#18181b]/[0.78] backdrop-blur-lg border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-full shadow-nav dark:shadow-nav-dark transition-all duration-300"
+        >
+          <a
+            href="#home"
+            class="font-bold text-[1.05rem] tracking-[-0.02em] whitespace-nowrap shrink-0"
+          >
+            <i class="fa-solid fa-face-laugh-wink"></i>
+          </a>
+
+          <ul id="nav-menu" class="hidden md:flex items-center gap-[0.35rem]">
+            <li>
+              <a
+                href="#home"
+                data-section="home"
+                class="nav-link active inline-flex items-center px-[0.95rem] py-[0.45rem] rounded-full text-[0.9375rem] font-medium text-[#737373] dark:text-[#8e8e96] whitespace-nowrap transition-colors duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c]"
+              >
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="#about"
+                data-section="about"
+                class="nav-link inline-flex items-center px-[0.95rem] py-[0.45rem] rounded-full text-[0.9375rem] font-medium text-[#737373] dark:text-[#8e8e96] whitespace-nowrap transition-colors duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c]"
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="#works"
+                data-section="works"
+                class="nav-link inline-flex items-center px-[0.95rem] py-[0.45rem] rounded-full text-[0.9375rem] font-medium text-[#737373] dark:text-[#8e8e96] whitespace-nowrap transition-colors duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c]"
+              >
+                Works
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                data-section="contact"
+                class="nav-link inline-flex items-center px-[0.95rem] py-[0.45rem] rounded-full text-[0.9375rem] font-medium text-[#737373] dark:text-[#8e8e96] whitespace-nowrap transition-colors duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c]"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="theme-toggle"
+              aria-label="Toggle dark mode"
+              aria-pressed="false"
+              class="w-10 h-10 rounded-full border border-[#141414]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#18181b] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center cursor-pointer text-[0.95rem] transition-all duration-200 ease-smooth hover:-translate-y-px hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:scale-95"
+            >
+              <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+            </button>
+
+            <button
+              type="button"
+              id="menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              class="inline-flex md:hidden w-10 h-10 rounded-full border border-[#141414]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#18181b] text-[#141414] dark:text-[#f4f4f5] items-center justify-center cursor-pointer text-[0.95rem] transition-all duration-200 ease-smooth hover:-translate-y-px hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:scale-95"
+            >
+              <i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div
+          id="mobile-drawer"
+          hidden
+          class="absolute top-[calc(100%+0.5rem)] left-0 right-0 bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[28px] p-3 shadow-card-hover dark:shadow-card-hover-dark z-[95] origin-top animate-drawer"
+        >
+          <ul class="flex flex-col gap-1">
+            <li>
+              <a
+                href="#home"
+                data-section="home"
+                class="mobile-nav-link active block px-[1.15rem] py-[0.85rem] rounded-[18px] text-base font-medium text-[#4a4a4a] dark:text-[#c4c4c9] transition-colors duration-200 hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5]"
+              >
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="#about"
+                data-section="about"
+                class="mobile-nav-link block px-[1.15rem] py-[0.85rem] rounded-[18px] text-base font-medium text-[#4a4a4a] dark:text-[#c4c4c9] transition-colors duration-200 hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5]"
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="#works"
+                data-section="works"
+                class="mobile-nav-link block px-[1.15rem] py-[0.85rem] rounded-[18px] text-base font-medium text-[#4a4a4a] dark:text-[#c4c4c9] transition-colors duration-200 hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5]"
+              >
+                Works
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                data-section="contact"
+                class="mobile-nav-link block px-[1.15rem] py-[0.85rem] rounded-[18px] text-base font-medium text-[#4a4a4a] dark:text-[#c4c4c9] transition-colors duration-200 hover:bg-[#f1f1f1] dark:hover:bg-[#27272c] hover:text-[#141414] dark:hover:text-[#f4f4f5] [&.active]:bg-[#f1f1f1] dark:[&.active]:bg-[#27272c] [&.active]:text-[#141414] dark:[&.active]:text-[#f4f4f5]"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="max-w-[1220px] mx-auto pt-3 pb-10 px-[clamp(0.75rem,2.5vw,1.5rem)] flex flex-col gap-6"
+    >
+      <!-- Hero + Tech Strip Stack -->
+      <div class="flex flex-col">
+        <section
+          id="home"
+          class="reveal relative z-[2] scroll-mt-[92px] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[32px] md:rounded-[40px] lg:rounded-[52px] shadow-card dark:shadow-card-dark py-[clamp(3.5rem,7vw,5.5rem)] px-[clamp(1.25rem,4vw,3rem)] opacity-0 translate-y-[18px] [&.is-visible]:opacity-100 [&.is-visible]:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0 transition-all duration-[650ms] ease-smooth"
+        >
+          <div class="max-w-[1120px] mx-auto w-full flex flex-col items-center text-center gap-8">
+            <!-- Avatar Cluster -->
+            <div
+              class="group relative inline-flex flex-col md:flex-row items-center justify-center gap-3 md:gap-0"
+            >
+              <div
+                class="w-[120px] h-[120px] rounded-full overflow-hidden bg-[#f1f1f1] dark:bg-[#27272c] border-4 border-white dark:border-[#18181b] shadow-card dark:shadow-card-dark flex items-center justify-center"
+              >
+                <img
+                  src="ceha.png"
+                  alt="Ceha_pic"
+                  class="w-full h-full object-cover block"
+                  width="120"
+                  height="120"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span
+                  class="hidden w-full h-full items-center justify-center text-[1.75rem] font-bold text-[#141414] dark:text-[#f4f4f5] bg-[#f1f1f1] dark:bg-[#27272c]"
+                  aria-hidden="true"
+                >
+                  GC
+                </span>
+              </div>
+
+              <span
+                class="static md:absolute md:left-[calc(100%-14px)] md:top-1/2 md:-translate-y-1/2 md:-rotate-4 md:group-hover:-translate-y-[54%] md:group-hover:rotate-0 bg-white dark:bg-[#18181b] text-[#141414] dark:text-[#f4f4f5] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-full px-[0.95rem] py-[0.42rem] text-[0.8125rem] font-semibold whitespace-nowrap shadow-pill dark:shadow-pill-dark transition-all duration-300 ease-smooth"
+              >
+                Paul Omotosho
+              </span>
+            </div>
+
+            <h1
+              class="text-[clamp(2.35rem,5.5vw,4rem)] font-bold leading-[1.1] tracking-[-0.035em] max-w-[18ch] text-balance text-[#141414] dark:text-[#f4f4f5]"
+            >
+              Turning creative ideas into
+              <span class="text-[#737373] dark:text-[#8e8e96] font-semibold">
+                simple Front-End projects
+              </span>
+            </h1>
+
+            <div class="mt-1">
+              <a
+                href="Paul's_Resume.pdf"
+                download="Paul's_Resume.pdf"
+                class="inline-flex items-center justify-center gap-[0.6rem] px-7 py-3.5 rounded-full text-[0.95rem] font-medium border border-transparent bg-[#141414] dark:bg-[#f4f4f5] text-white dark:text-[#141414] shadow-pill dark:shadow-pill-dark whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#2b2b2b] dark:hover:bg-[#dcdce0] active:translate-y-0 active:scale-[0.98]"
+              >
+                <span>Download CV</span>
+                <i class="fa-solid fa-download text-[0.9rem]" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tech Strip Card -->
+        <section
+          aria-label="Core Technologies"
+          class="reveal relative z-[1] -mt-8 md:-mt-11 pt-[3.75rem] pb-[1.85rem] md:pt-[4.5rem] md:pb-[2.35rem] px-[clamp(1.25rem,4vw,3rem)] bg-[#f6f6f6] dark:bg-[#202024] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-t-none rounded-b-[32px] md:rounded-b-[40px] lg:rounded-b-[52px] shadow-card dark:shadow-card-dark opacity-0 translate-y-[18px] [&.is-visible]:opacity-100 [&.is-visible]:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0 transition-all duration-[650ms] ease-smooth"
+        >
+          <div class="max-w-[1120px] mx-auto w-full">
+            <ul class="flex flex-wrap items-center justify-center gap-[clamp(1.75rem,5vw,4.5rem)]">
+              <li
+                class="group inline-flex items-center gap-[0.65rem] text-[#737373] dark:text-[#8e8e96] text-base font-semibold tracking-[-0.01em] opacity-[0.72] cursor-default transition-all duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] hover:opacity-100 hover:-translate-y-0.5"
+              >
+                <i
+                  class="fa-brands fa-html5 text-[1.65rem] transition-transform duration-200 ease-smooth group-hover:scale-110"
+                  aria-hidden="true"
+                ></i>
+                <span>HTML5</span>
+              </li>
+              <li
+                class="group inline-flex items-center gap-[0.65rem] text-[#737373] dark:text-[#8e8e96] text-base font-semibold tracking-[-0.01em] opacity-[0.72] cursor-default transition-all duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] hover:opacity-100 hover:-translate-y-0.5"
+              >
+                <i
+                  class="fa-brands fa-css3-alt text-[1.65rem] transition-transform duration-200 ease-smooth group-hover:scale-110"
+                  aria-hidden="true"
+                ></i>
+                <span>CSS3</span>
+              </li>
+              <li
+                class="group inline-flex items-center gap-[0.65rem] text-[#737373] dark:text-[#8e8e96] text-base font-semibold tracking-[-0.01em] opacity-[0.72] cursor-default transition-all duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] hover:opacity-100 hover:-translate-y-0.5"
+              >
+                <i
+                  class="fa-brands fa-js text-[1.65rem] transition-transform duration-200 ease-smooth group-hover:scale-110"
+                  aria-hidden="true"
+                ></i>
+                <span>JavaScript</span>
+              </li>
+              <li
+                class="group inline-flex items-center gap-[0.65rem] text-[#737373] dark:text-[#8e8e96] text-base font-semibold tracking-[-0.01em] opacity-[0.72] cursor-default transition-all duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] hover:opacity-100 hover:-translate-y-0.5"
+              >
+                <i
+                  class="fa-brands fa-react text-[1.65rem] transition-transform duration-200 ease-smooth group-hover:scale-110"
+                  aria-hidden="true"
+                ></i>
+                <span>React</span>
+              </li>
+              <li
+                class="group inline-flex items-center gap-[0.65rem] text-[#737373] dark:text-[#8e8e96] text-base font-semibold tracking-[-0.01em] opacity-[0.72] cursor-default transition-all duration-200 ease-smooth hover:text-[#141414] dark:hover:text-[#f4f4f5] hover:opacity-100 hover:-translate-y-0.5"
+              >
+                <i
+                  class="fa-brands fa-git-alt text-[1.65rem] transition-transform duration-200 ease-smooth group-hover:scale-110"
+                  aria-hidden="true"
+                ></i>
+                <span>Git</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- About Section -->
+      <section
+        id="about"
+        class="reveal relative scroll-mt-[92px] bg-[#f6f6f6] dark:bg-[#202024] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[32px] md:rounded-[40px] lg:rounded-[52px] shadow-card dark:shadow-card-dark py-[clamp(3.5rem,6vw,5.5rem)] px-[clamp(1.25rem,4vw,3rem)] opacity-0 translate-y-[18px] [&.is-visible]:opacity-100 [&.is-visible]:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0 transition-all duration-[650ms] ease-smooth"
+      >
+        <div class="max-w-[1120px] mx-auto w-full">
+          <div class="text-center mb-[clamp(2.25rem,4vw,3.25rem)] flex flex-col items-center gap-4">
+            <span
+              class="inline-flex items-center justify-center px-[1.05rem] py-[0.42rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-[0.8125rem] font-medium tracking-[0.01em]"
+            >
+              About Me
+            </span>
+            <h2
+              class="text-[clamp(2rem,4.2vw,3rem)] font-bold leading-[1.14] tracking-[-0.03em] text-[#141414] dark:text-[#f4f4f5] text-balance max-w-[18ch]"
+            >
+              Building thoughtful
+              <span class="text-[#737373] dark:text-[#8e8e96] font-semibold">web interfaces</span>
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.95fr] gap-[clamp(2rem,4.5vw,3.75rem)] items-start"
+          >
+            <div class="flex flex-col gap-7">
+              <p
+                class="text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.72] text-[#4a4a4a] dark:text-[#c4c4c9] font-normal"
+              >
+                I'm a Junior Front-End Developer passionate about building clean, responsive, and
+                user-friendly web experiences. Proficient in HTML5, CSS, JavaScript, React and Git,
+                with an interest in leveraging AI prompting to improve development workflows. I
+                completed a 3.5-month internship at NitHub (June–September 2026), where I
+                strengthened my technical skills and gained practical development experience.
+              </p>
+
+              <div
+                class="inline-flex items-center gap-[0.9rem] px-5 py-[0.85rem] rounded-[22px] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] shadow-card dark:shadow-card-dark w-fit max-w-full"
+              >
+                <span
+                  class="w-10 h-10 rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center shrink-0"
+                >
+                  <i class="fa-regular fa-building" aria-hidden="true"></i>
+                </span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[0.9375rem] font-semibold text-[#141414] dark:text-[#f4f4f5]">
+                    Front-End Developer Intern — NitHub
+                  </span>
+                  <span class="text-[0.8125rem] text-[#737373] dark:text-[#8e8e96]">
+                    June – September 2026 (3.5 Months)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-[0.9rem]">
+              <article
+                class="flex items-start gap-4 px-5 py-[1.15rem] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[22px] transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-card dark:hover:shadow-card-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+              >
+                <div
+                  class="w-[38px] h-[38px] rounded-[12px] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center shrink-0 text-[0.95rem]"
+                >
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-[0.98rem] font-semibold text-[#141414] dark:text-[#f4f4f5] mb-0.5">
+                    Clean &amp; Responsive UI
+                  </h3>
+                  <p class="text-[0.875rem] text-[#737373] dark:text-[#8e8e96] leading-[1.5]">
+                    Mobile-first layouts crafted with semantic HTML and balanced spacing.
+                  </p>
+                </div>
+              </article>
+
+              <article
+                class="flex items-start gap-4 px-5 py-[1.15rem] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[22px] transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-card dark:hover:shadow-card-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+              >
+                <div
+                  class="w-[38px] h-[38px] rounded-[12px] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center shrink-0 text-[0.95rem]"
+                >
+                  <i class="fa-solid fa-code" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-[0.98rem] font-semibold text-[#141414] dark:text-[#f4f4f5] mb-0.5">
+                    HTML5 · CSS · JavaScript · React
+                  </h3>
+                  <p class="text-[0.875rem] text-[#737373] dark:text-[#8e8e96] leading-[1.5]">
+                    Strong fundamentals across modern client-side interfaces and components.
+                  </p>
+                </div>
+              </article>
+
+              <article
+                class="flex items-start gap-4 px-5 py-[1.15rem] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[22px] transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-card dark:hover:shadow-card-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+              >
+                <div
+                  class="w-[38px] h-[38px] rounded-[12px] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center shrink-0 text-[0.95rem]"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-[0.98rem] font-semibold text-[#141414] dark:text-[#f4f4f5] mb-0.5">
+                    AI-Assisted Workflow
+                  </h3>
+                  <p class="text-[0.875rem] text-[#737373] dark:text-[#8e8e96] leading-[1.5]">
+                    Leveraging structured AI prompting to accelerate prototyping and debugging.
+                  </p>
+                </div>
+              </article>
+
+              <article
+                class="flex items-start gap-4 px-5 py-[1.15rem] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[22px] transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:shadow-card dark:hover:shadow-card-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+              >
+                <div
+                  class="w-[38px] h-[38px] rounded-[12px] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] inline-flex items-center justify-center shrink-0 text-[0.95rem]"
+                >
+                  <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-[0.98rem] font-semibold text-[#141414] dark:text-[#f4f4f5] mb-0.5">
+                    Internship @ NitHub, Jun–Sep 2026
+                  </h3>
+                  <p class="text-[0.875rem] text-[#737373] dark:text-[#8e8e96] leading-[1.5]">
+                    Hands-on engineering collaboration and practical production experience.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Works Section -->
+      <section
+        id="works"
+        class="reveal relative scroll-mt-[92px] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[32px] md:rounded-[40px] lg:rounded-[52px] shadow-card dark:shadow-card-dark py-[clamp(3.5rem,6vw,5.5rem)] px-[clamp(1.25rem,4vw,3rem)] opacity-0 translate-y-[18px] [&.is-visible]:opacity-100 [&.is-visible]:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0 transition-all duration-[650ms] ease-smooth"
+      >
+        <div class="max-w-[1120px] mx-auto w-full">
+          <div class="text-center mb-[clamp(2.25rem,4vw,3.25rem)] flex flex-col items-center gap-4">
+            <span
+              class="inline-flex items-center justify-center px-[1.05rem] py-[0.42rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-[0.8125rem] font-medium tracking-[0.01em]"
+            >
+              Works
+            </span>
+            <h2
+              class="text-[clamp(2rem,4.2vw,3rem)] font-bold leading-[1.14] tracking-[-0.03em] text-[#141414] dark:text-[#f4f4f5] text-balance max-w-[18ch]"
+            >
+              Selected projects
+              <span class="text-[#737373] dark:text-[#8e8e96] font-semibold">I've built</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Project 1: Weather App -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="ceha_weather.png"
+                  alt="Weather App"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Weather App
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Easy to Medium
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  A clean weather dashboard that fetches live forecasts for any city. Includes
+                  smooth loading and error states, and remembers your recent searches.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">API Calls (fetch/axios)</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">async/await</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Browser APIs</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">localStorage</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://cehaweather-ten.vercel.app/"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="https://github.com/omotoshopaul/Weather_App"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Task Manager -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="ceha_task.png"
+                  alt="Task Manager"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Task Manager
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Easy to Medium
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  A simple, fast task manager to add, edit, complete, filter and delete tasks. Your
+                  list stays saved between visits.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">State Management</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Controlled Forms</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Array Methods</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">useReducer/Context</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">localStorage</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://cehatask.vercel.app/"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="https://github.com/omotoshopaul/Ceha_Task"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Movie Search App -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="ceha_movie.png"
+                  alt="Movie Search"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Movie Search App
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Medium
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  Search millions of movies and explore detailed pages with cast and ratings,
+                  powered by multi-page routing and paginated results.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">React Router</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Nested API Data</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Custom Hooks</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Pagination</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Reusable Components</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://cehamovie.vercel.app/"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="https://github.com/omotoshopaul/Ceha_Movie"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: Expense Tracker -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="ceha_expense.png"
+                  alt="Expense Tracker"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Expense Tracker
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Medium
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  Track income and spending, see insights through charts, and export your data.
+                  Built with formatted currency and date-based filtering.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Complex State</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Derived Data</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Date Handling</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Charts</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Currency Formatting</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Data Export</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://cehaexpensetracker.vercel.app/"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="https://github.com/omotoshopaul/Ceha-Expense-Tracker"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 5: Quiz App -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="Chi-quiz.png"
+                  alt="Quiz App"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Quiz App
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Medium
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  A timed, multi-step quiz with randomized questions and instant scoring. Features a
+                  countdown timer and a results summary at the end.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">State Machines</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Timers (useEffect cleanup)</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Randomisation</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Conditional Rendering</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://chiquiz-ruby.vercel.app/quiz"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="#"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 6: Real Estate Website -->
+            <article
+              class="group bg-[#fafafa] dark:bg-[#232328] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[24px] md:rounded-[28px] p-[1.15rem] flex flex-col gap-[1.15rem] transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16]"
+            >
+              <div
+                class="relative h-[170px] rounded-[20px] bg-gradient-to-br from-[#f3f3f3] to-[#e4e4e4] dark:from-[#252529] dark:to-[#19191d] border border-[#141414]/[0.08] dark:border-white/[0.08] flex flex-col items-center justify-center gap-[0.65rem] overflow-hidden"
+              >
+                <img
+                  src="ceha_estate.png"
+                  alt="Real Estate Website"
+                  loading="lazy"
+                  onerror="this.remove()"
+                  class="absolute inset-0 z-[2] w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+                <div class="project-preview-grid absolute inset-0" aria-hidden="true"></div>
+                <div
+                  class="relative z-[1] w-[54px] h-[54px] rounded-[16px] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] text-[#141414] dark:text-[#f4f4f5] flex items-center justify-center text-[1.4rem] shadow-card dark:shadow-card-dark transition-transform duration-300 ease-smooth group-hover:scale-[1.08]"
+                >
+                  <i class="fa-solid fa-house-chimney" aria-hidden="true"></i>
+                </div>
+                <span class="relative z-[1] text-[0.78rem] font-medium text-[#737373] dark:text-[#8e8e96] tracking-[0.02em]">
+                  Property Listings
+                </span>
+              </div>
+
+              <div class="flex flex-col flex-1 gap-[0.85rem] px-1 pb-1">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <h3 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#141414] dark:text-[#f4f4f5]">
+                    Real Estate Website
+                  </h3>
+                  <span
+                    class="inline-flex items-center px-[0.72rem] py-[0.26rem] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] text-[#262626] dark:text-[#e4e4e7] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-semibold whitespace-nowrap"
+                  >
+                    Medium to Hard
+                  </span>
+                </div>
+                <p class="text-[0.9375rem] leading-[1.6] text-[#4a4a4a] dark:text-[#c4c4c9]">
+                  A property listing site to browse, search and filter homes for sale or rent. View
+                  full details and galleries, save your favourites, and contact an agent.
+                </p>
+                <ul class="flex flex-wrap gap-[0.4rem] mt-auto pt-1" aria-label="Skills used">
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Complex Filtering</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Sorting Logic</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">URL State</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Routing</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Data Modelling</li>
+                  <li class="px-[0.68rem] py-[0.28rem] rounded-full bg-[#f4f4f4] dark:bg-[#242429] text-[#454545] dark:text-[#c7c7cf] border border-[#141414]/[0.08] dark:border-white/[0.08] text-xs font-medium">Reusable Components</li>
+                </ul>
+                <div class="flex items-center gap-[0.65rem] pt-2">
+                  <a
+                    href="https://ceha-estate.vercel.app/"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <span>View Live</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[0.9rem]" aria-hidden="true"></i>
+                  </a>
+                  <a
+                    href="https://github.com/omotoshopaul/Ceha-Estate"
+                    data-placeholder-link="true"
+                    class="placeholder-link inline-flex items-center justify-center gap-[0.45rem] px-[1.15rem] py-[0.625rem] rounded-full text-sm font-medium border border-[#141414]/[0.08] dark:border-white/[0.08] bg-[#f1f1f1] dark:bg-[#27272c] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#141414]/[0.08] dark:hover:bg-white/[0.08] hover:border-[#141414]/[0.16] dark:hover:border-white/[0.16] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Footer Section -->
+      <section
+        id="contact"
+        class="reveal relative scroll-mt-[92px] bg-white dark:bg-[#18181b] border border-[#141414]/[0.08] dark:border-white/[0.08] rounded-[32px] md:rounded-[40px] lg:rounded-[52px] shadow-card dark:shadow-card-dark pt-[clamp(3.5rem,6vw,5.5rem)] pb-[clamp(2rem,4vw,3rem)] px-[clamp(1.25rem,4vw,3rem)] opacity-0 translate-y-[18px] [&.is-visible]:opacity-100 [&.is-visible]:translate-y-0 motion-reduce:opacity-100 motion-reduce:translate-y-0 transition-all duration-[650ms] ease-smooth"
+      >
+        <div class="max-w-[1120px] mx-auto w-full flex flex-col items-center text-center">
+          <div
+            aria-hidden="true"
+            class="w-[72px] h-[72px] rounded-full bg-[#f1f1f1] dark:bg-[#27272c] border border-[#141414]/[0.08] dark:border-white/[0.08] flex items-center justify-center text-[1.65rem] text-[#141414] dark:text-[#f4f4f5] mb-6 shadow-card dark:shadow-card-dark"
+          >
+            <i class="fa-regular fa-handshake"></i>
+          </div>
+
+          <h2
+            class="text-[clamp(2.1rem,4.5vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.03em] max-w-[16ch] text-balance text-[#141414] dark:text-[#f4f4f5] mb-8"
+          >
+            Tell me about
+            <span class="text-[#737373] dark:text-[#8e8e96] font-semibold">your next project</span>
+          </h2>
+
+          <div class="flex flex-wrap items-center justify-center gap-[0.85rem] mb-[clamp(3rem,6vw,4.25rem)]">
+            <a
+              href="mailto:omotoshopaul688@gmail.com"
+              class="inline-flex items-center justify-center gap-[0.6rem] px-7 py-3.5 rounded-full text-[0.95rem] font-medium border border-transparent bg-[#141414] dark:bg-[#f4f4f5] text-white dark:text-[#141414] shadow-pill dark:shadow-pill-dark whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#2b2b2b] dark:hover:bg-[#dcdce0] active:translate-y-0 active:scale-[0.98]"
+            >
+              <i class="fa-solid fa-envelope text-[0.9rem]" aria-hidden="true"></i>
+              <span>Email</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/paul-omotosho-98bb402a9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-[0.6rem] px-7 py-3.5 rounded-full text-[0.95rem] font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-linkedin-in text-[0.9rem]" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/omotoshopaul"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-[0.6rem] px-7 py-3.5 rounded-full text-[0.95rem] font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-github text-[0.9rem]" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://wa.link/c8j3n4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-[0.6rem] px-7 py-3.5 rounded-full text-[0.95rem] font-medium border border-[#141414]/[0.16] dark:border-white/[0.16] bg-white dark:bg-[#202024] text-[#141414] dark:text-[#f4f4f5] whitespace-nowrap transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-[#f3f3f3] dark:hover:bg-[#2a2a30] active:translate-y-0 active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-whatsapp text-[0.9rem]" aria-hidden="true"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <hr class="w-full border-0 border-t border-[#141414]/[0.08] dark:border-white/[0.08] mb-7" />
+
+          <footer
+            class="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 flex-wrap text-sm text-[#737373] dark:text-[#8e8e96] text-center"
+          >
+            <p>&copy; 2026 CEHA. All rights reserved.</p>
+            <nav aria-label="Footer Navigation" class="flex items-center gap-[0.65rem] flex-wrap">
+              <a
+                href="#home"
+                class="text-[#4a4a4a] dark:text-[#c4c4c9] font-medium transition-colors duration-200 hover:text-[#141414] dark:hover:text-[#f4f4f5]"
+              >
+                Home
+              </a>
+              <span class="text-[#737373] dark:text-[#8e8e96] opacity-60" aria-hidden="true">/</span>
+              <a
+                href="#about"
+                class="text-[#4a4a4a] dark:text-[#c4c4c9] font-medium transition-colors duration-200 hover:text-[#141414] dark:hover:text-[#f4f4f5]"
+              >
+                About
+              </a>
+              <span class="text-[#737373] dark:text-[#8e8e96] opacity-60" aria-hidden="true">/</span>
+              <a
+                href="#works"
+                class="text-[#4a4a4a] dark:text-[#c4c4c9] font-medium transition-colors duration-200 hover:text-[#141414] dark:hover:text-[#f4f4f5]"
+              >
+                Works
+              </a>
+              <span class="text-[#737373] dark:text-[#8e8e96] opacity-60" aria-hidden="true">/</span>
+              <a
+                href="#contact"
+                class="text-[#4a4a4a] dark:text-[#c4c4c9] font-medium transition-colors duration-200 hover:text-[#141414] dark:hover:text-[#f4f4f5]"
+              >
+                Contact
+              </a>
+            </nav>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
